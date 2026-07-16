@@ -1,0 +1,9 @@
+program : class_decl ;
+class_decl : 'public' 'class' 'Main' '{' method_decl+ '}' ;
+method_decl : 'public' 'static' 'void' 'test' '(' ')' '{' statement* '}' ;
+statement : if_stmt | while_stmt | assign_stmt ;
+if_stmt : 'if' '(' condition ')' '{' statement+ '}' ;
+while_stmt : 'while' '(' condition ')' '{' statement+ '}' ;
+assign_stmt : 'x' '=' expr ';' | 'y' '=' expr ';' ;
+condition : 'a'<0.3> | 'b'<0.7> ;
+expr : '1'<0.4> | '2'<0.4> | 'x' '+' '1'<0.2> ;
