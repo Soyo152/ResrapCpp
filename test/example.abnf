@@ -1,9 +1,38 @@
 program : class_decl ;
 class_decl : 'public' 'class' 'Main' '{' method_decl+ '}' ;
-method_decl : 'public' 'static' 'void' 'test' '(' ')' '{' statement* '}' ;
-statement : if_stmt | while_stmt | assign_stmt ;
-if_stmt : 'if' '(' condition ')' '{' statement+ '}' ;
-while_stmt : 'while' '(' condition ')' '{' statement+ '}' ;
-assign_stmt : 'x' '=' expr ';' | 'y' '=' expr ';' ;
-condition : 'a'<0.3> | 'b'<0.7> ;
-expr : '1'<0.4> | '2'<0.4> | 'x' '+' '1'<0.2> ;
+method_decl : 'public' 'static' 'void' 'test' '(' ')' '{' statement+ '}' ;
+
+statement : var_decl | assign_stmt | if_stmt | while_stmt ;
+
+var_decl : type var_name '=' expr ';' ;
+
+assign_stmt : var_name '=' expr ';' ;
+
+if_stmt : 'if' '(' bool_expr ')' '{' statement+ '}' ;
+while_stmt : 'while' '(' bool_expr ')' '{' statement+ '}' ;
+
+type : 'int'<0.4> | 'bool'<0.2>;
+
+var_name : 'a'<0.05> | 'b'<0.05> | 'c'<0.05> | 'd'<0.05> | 'e'<0.05>
+         | 'f'<0.03> | 'g'<0.03> | 'h'<0.03> | 'i'<0.05> | 'j'<0.03>
+         | 'k'<0.03> | 'l'<0.03> | 'm'<0.03> | 'n'<0.03> | 'o'<0.03>
+         | 'p'<0.03> | 'q'<0.02> | 'r'<0.03> | 's'<0.03> | 't'<0.03>
+         | 'u'<0.03> | 'v'<0.03> | 'w'<0.03> | 'x'<0.05> | 'y'<0.05> | 'z'<0.05> ;
+
+literal : int_literal<0.5> | bool_literal<0.2> ;
+
+int_literal : '0'<0.2> | '1'<0.3> | '2'<0.2> | '10'<0.15> | '100'<0.15> ;
+bool_literal : 'true'<0.5> | 'false'<0.5> ;
+
+expr : arith_expr<0.5> | bool_expr<0.3> | literal<0.2> ;
+
+arith_expr : arith_term ( arith_op arith_term )* ;
+arith_term : var_name<0.5> | int_literal<0.5> ;
+arith_op : '+'<0.35> | '-'<0.35> | '*'<0.15> | '/'<0.15> ;
+
+bool_expr : bool_term ( logical_op bool_term )* ;
+bool_term : rel_expr<0.6> | bool_literal<0.2> | var_name<0.1> | '!' bool_term<0.1> ;
+
+rel_expr : arith_term rel_op arith_term ;
+rel_op : '=='<0.25> | '!='<0.25> | '<'<0.25> | '>'<0.25> ;
+logical_op : '&&'<0.5> | '||'<0.5> ;

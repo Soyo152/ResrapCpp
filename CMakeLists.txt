@@ -11,6 +11,7 @@ include_directories(include)
 set(SOURCE_FILES
     source/parser.cpp
     source/engine.cpp
+    source/config.cpp
     source/main.cpp
 )
 
